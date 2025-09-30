@@ -1,0 +1,109 @@
+{% load static %}
+{% block content %}
+{% include 'admin/header.html' %}
+
+        <div class="breadcrumbs">
+            <div class="breadcrumbs-inner">
+                <div class="row m-0">
+                    <div class="col-sm-4">
+                        <div class="page-header float-left">
+                            <div class="page-title">
+                                <h1> Gym fees</h1>
+                            </div>
+                        </div>
+                    </div>
+                  
+                </div>
+            </div>
+        </div>
+        {% for i in result %}
+        <div class="content">
+            <div class="animated fadeIn">
+
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong class="card-title"></strong>
+                            </div>
+                            <div class="card-body">
+                                <!-- Credit Card -->
+                                <div id="pay-invoice">
+                                    <div class="card-body">
+                                        <div class="card-title">
+                                            <h3 class="text-center">update Product</h3>
+                                        </div>
+                                        <hr>
+                                        <form action="updgymfee/{{i.id}}" method="POST" enctype='multipart/form-data'>
+                                           {% csrf_token %}
+										   <h3 style='color:red;'>{{status}}</h3>
+				
+                                            
+                                            
+                                            <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Gym fee</label>
+                                                <input id="cc-number" name="amount" type="number" required class="form-control cc-number identified visa" value="{{i.price}}" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+                                             
+                                            
+                                            <div>
+                                                <button id="payment-button" type="submit" class="btn btn-lg btn-info btn-block">
+                                                    
+                                                    <span id="payment-button-amount">UPDATE</span>
+                                                   
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div> <!-- .card -->
+
+                    </div><!--/.col-->
+
+                   
+
+                 
+
+            </div>
+
+        {% endfor %}
+        </div><!-- .animated -->
+    </div><!-- .content -->
+	<section class="section" id="trainers">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3">
+                    <div class="section-heading">
+                        <center><h2>Gym Fees <em></em></h2></center>
+                    </div>
+                </div>
+            </div>			<center>
+            {% for i in result %}
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="trainer-item">
+                        <div class="image-thumb">
+                        </div>
+                        <div class="down-content">
+						<h4>current GYM FEE</h4>
+                            <span>{{i.title}}</span>
+                            
+                            <p><a class="btn btn-danger" href="" width="300">{{i.price}}</a></p>
+                            
+                        </div>
+                    </div>
+                </div>
+                
+            </div>               
+            {% endfor %}
+			</center>
+        </div>
+    </section>
+	
+	<div class="clearfix"></div>
+{% include 'admin/footer.html' %}
+{% endblock %}

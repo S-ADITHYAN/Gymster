@@ -1,0 +1,50 @@
+
+
+
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+
+
+
+    <!-- ***** Testimonials Starts ***** -->
+    <section class="section" id="trainers">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3">
+                    <div class="section-heading">
+                        <h2>View<em>Application Status</em></h2>
+                        <img src="{% static 'assets/images/line-dec.png' %}" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+			{% for i in res %}
+                <div class="col-lg-4">
+                    <div class="trainer-item">
+                        <div class="image-thumb">
+						
+                        </div>
+                        <div class="down-content">
+                            <span>Name:{{i.name}}</span>
+                            <h4>Email:{{i.email}}</h4><br>
+                            <h4>Phone:{{i.phone}}</h4><br>
+                            <h4>Address:{{i.address}}</h4><br>
+                            <h4>Age:{{i.age}}</h4><br>
+                            <h4>Status:{{i.status}}</h4><br>
+                           
+                                                   </div>
+                    </div>
+                </div>
+                {% endfor %}
+           
+            </div>
+        </div>
+    </section>
+    <!-- ***** Testimonials Ends ***** -->
+    
+    <!-- ***** Contact Us Area Ends ***** -->
+    
+
+
+{% endblock %}

@@ -1,0 +1,366 @@
+{% load static %}
+{% block content %}
+{% include 'trainer/header.html' %}
+
+        <div class="breadcrumbs">
+            <div class="breadcrumbs-inner">
+                <div class="row m-0">
+                    <div class="col-sm-4">
+                        <div class="page-header float-left">
+                            <div class="page-title">
+                                <h1>Manage Charts</h1>
+                            </div>
+                        </div>
+                    </div>
+                  
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="animated fadeIn">
+
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong class="card-title"></strong>
+                            </div>
+                            <div class="card-body">
+                                <!-- Credit Card -->
+                                <div id="pay-invoice">
+                                    <div class="card-body">
+                                        <div class="card-title">
+                                            <h3 class="text-center">Charts</h3>
+                                        </div>
+                                        <hr>
+                                        <form action="addchart" method="post">
+                                            {% csrf_token %}
+										   <h3 style='color:red;'>{{status}}</h3>
+										   <div class="form-group">
+                                                <label for="cc-payment" class="control-label mb-1">category</label>
+                                                <select id="cc-payment" name="category" class="form-control" required >
+												
+												<option disabled>select</option>
+												<option value="weight loss">weight loss</option>
+											    <option value="weight gain">weight gain</option>
+												<option value="body building">body building</option>
+												</select>
+                                            </div>
+										   
+                                            <div class="form-group">
+                                                <label for="cc-payment" class="control-label mb-1">Day</label>
+                                                <input id="cc-payment" name="day" type="text" class="form-control" aria-required="true" aria-invalid="false" >
+                                            </div>
+                                            <div class="form-group has-success">
+                                                <label for="cc-name" class="control-label mb-1">Time1</label>
+                                                <input id="cc-name" name="time1" type="text" class="form-control cc-name valid" data-val="true" >
+                                                <span class="help-block field-validation-valid" data-valmsg-for="cc-name" data-valmsg-replace="true"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Description1</label>
+                                                <input id="cc-number" name="desc1" type="tel" class="form-control cc-number identified visa" value="" data-val="true" data-val-required="Please enter the card number" data-val-cc-number="Please enter a valid card number">
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+											<div class="form-group has-success">
+                                                <label for="cc-name" class="control-label mb-1">Time2</label>
+                                                <input id="cc-name" name="time2" type="text" class="form-control cc-name valid" data-val="true" >
+                                                <span class="help-block field-validation-valid" data-valmsg-for="cc-name" data-valmsg-replace="true"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Description2</label>
+                                                <input id="cc-number" name="desc2" type="tel" class="form-control cc-number identified visa" value="" data-val="true" data-val-required="Please enter the card number" data-val-cc-number="Please enter a valid card number">
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+											<div class="form-group has-success">
+                                                <label for="cc-name" class="control-label mb-1">Time3</label>
+                                                <input id="cc-name" name="time3" type="text" class="form-control cc-name valid" data-val="true" >
+                                                <span class="help-block field-validation-valid" data-valmsg-for="cc-name" data-valmsg-replace="true"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Description3</label>
+                                                <input id="cc-number" name="desc3" type="tel" class="form-control cc-number identified visa" value="" data-val="true" data-val-required="Please enter the card number" data-val-cc-number="Please enter a valid card number">
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+                                           <div class="form-group has-success">
+                                                <label for="cc-name" class="control-label mb-1">Time4</label>
+                                                <input id="cc-name" name="time4" type="text" class="form-control cc-name valid" data-val="true" >
+                                                <span class="help-block field-validation-valid" data-valmsg-for="cc-name" data-valmsg-replace="true"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Description4</label>
+                                                <input id="cc-number" name="desc4" type="tel" class="form-control cc-number identified visa" value="" data-val="true" data-val-required="Please enter the card number" data-val-cc-number="Please enter a valid card number">
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+                                            <div>
+                                                <button id="payment-button" type="submit" class="btn btn-lg btn-info btn-block">
+                                                   
+                                                    <span id="payment-button-amount">Save</span>
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div> <!-- .card -->
+
+                    </div><!--/.col-->
+
+                   
+
+                 
+
+            </div>
+
+
+        </div><!-- .animated -->
+    </div><!-- .content -->
+<div class="content">
+            <div class="animated fadeIn">
+
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong class="card-title"></strong>
+                            </div>
+                            <div class="card-body">
+                                <!-- Credit Card -->
+                                <div id="pay-invoice">
+                                    <div class="card-body">
+                                        <div class="card-title">
+                                            <h3 class="text-center">Diet chart for weight loss</h3>
+                                        </div>
+                                        <hr>
+                                      <table class="table">
+									  
+									  <tr>
+									  <th>time</th>
+
+									  <th>monday</th>
+									  <th>tuesday</th>
+									  <th>wednesday</th>
+									  <th>thursday</th>
+									  <th>friday</th>
+									  <th>saturday</th>
+									  <th>sunday</th>
+									  
+									  
+									  </tr>
+									  
+									  <tr>
+									  <th>breakfast</th>
+									 {% for i in res %}
+									  <th>{{i.trainclass}}</th>
+									  {% endfor %}
+									  </tr>
+									   <tr>
+									  <th>lunch</th>
+									 {% for i in res1 %}
+									  <th>{{i.trainclass}}</th>
+									  {% endfor %}
+									  </tr>
+									   <tr>
+									  <th>snacks</th>
+									 {% for i in res2 %}
+									  <th>{{i.trainclass}}</th>
+									  {% endfor %}
+									  </tr>
+									   <tr>
+									  <th>dinner</th>
+									 {% for i in res3 %}
+									  <th>{{i.trainclass}}</th>
+									  {% endfor %}
+									  </tr>
+									    <tr>
+									  
+									 
+									  <th><a class="btn btn-danger" href="{% url 'deletediet'  cat="weight loss" %}">delete</a></th>
+									   
+									   </tr>
+									  
+									  </table>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div> <!-- .card -->
+
+                    </div><!--/.col-->
+                  </div>
+                   
+
+              
+        </div><!-- .animated -->
+    </div>   
+	<div class="content">
+            <div class="animated fadeIn">
+
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong class="card-title"></strong>
+                            </div>
+                            <div class="card-body">
+                                <!-- Credit Card -->
+                                <div id="pay-invoice">
+                                    <div class="card-body">
+                                        <div class="card-title">
+                                            <h3 class="text-center">Diet chart for weight gain</h3>
+                                        </div>
+                                        <hr>
+                                      <table class="table">
+									  
+									  <tr>
+									  <th>time</th>
+
+									  <th>monday</th>
+									  <th>tuesday</th>
+									  <th>wednesday</th>
+									  <th>thursday</th>
+									  <th>friday</th>
+									  <th>saturday</th>
+									  <th>sunday</th>
+									  
+									  
+									  </tr>
+									  
+									  <tr>
+									  <th>breakfast</th>
+									 {% for i in res4 %}
+									  <th>{{i.trainclass}}</th>
+									  
+									  {% endfor %}
+									  </tr>
+									   <tr>
+									  <th>lunch</th>
+									 {% for i in res5 %}
+									  <th>{{i.trainclass}}</th>
+									  {% endfor %}
+									  </tr>
+									   <tr>
+									  <th>snacks</th>
+									 {% for i in res6 %}
+									  <th>{{i.trainclass}}</th>
+									  {% endfor %}
+									  </tr>
+									   <tr>
+									  <th>dinner</th>
+									 {% for i in res7 %}
+									  <th>{{i.trainclass}}</th>
+									  {% endfor %}
+									  </tr>
+									  <tr>
+									  
+									 
+									  <th><a class="btn btn-danger" href="{% url 'deletediet'  cat="weight gain" %}">delete</a></th>
+									   
+									   </tr>
+									   
+									   
+									  
+									  </table>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div> <!-- .card -->
+
+                    </div><!--/.col-->
+                  </div>
+                   
+
+              
+        </div><!-- .animated -->
+    </div>
+    <div class="content">
+            <div class="animated fadeIn">
+
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong class="card-title"></strong>
+                            </div>
+                            <div class="card-body">
+                                <!-- Credit Card -->
+                                <div id="pay-invoice">
+                                    <div class="card-body">
+                                        <div class="card-title">
+                                            <h3 class="text-center">Diet chart for body building</h3>
+                                        </div>
+                                        <hr>
+                                      <table class="table">
+									  
+									  <tr>
+									  <th>time</th>
+
+									  <th>monday</th>
+									  <th>tuesday</th>
+									  <th>wednesday</th>
+									  <th>thursday</th>
+									  <th>friday</th>
+									  <th>saturday</th>
+									  <th>sunday</th>
+									  
+									  
+									  </tr>
+									  
+									  <tr>
+									  <th>breakfast</th>
+									 {% for i in res8 %}
+									  <th>{{i.trainclass}}</th>
+									  
+									  {% endfor %}
+									  </tr>
+									   <tr>
+									  <th>lunch</th>
+									 {% for i in res9 %}
+									  <th>{{i.trainclass}}</th>
+									  {% endfor %}
+									  </tr>
+									   <tr>
+									  <th>snacks</th>
+									 {% for i in res10 %}
+									  <th>{{i.trainclass}}</th>
+									  {% endfor %}
+									  </tr>
+									   <tr>
+									  <th>dinner</th>
+									 {% for i in res11 %}
+									  <th>{{i.trainclass}}</th>
+									  {% endfor %}
+									  </tr>
+									  <tr>
+									  
+									 
+									  <th><a class="btn btn-danger" href="{% url 'deletediet'  cat="body building" %}">delete</a></th>
+									   
+									   </tr>
+									   
+									   
+									  
+									  </table>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div> <!-- .card -->
+
+                    </div><!--/.col-->
+                  </div>
+                   
+
+              
+        </div><!-- .animated -->
+    </div>	
+    <div class="clearfix"></div>
+  
+{% include 'admin/footer.html' %}
+{% endblock %}

@@ -1,0 +1,312 @@
+{% load static %}
+{% block content %}
+{% include 'trainer/header.html' %}
+
+        <div class="breadcrumbs">
+            <div class="breadcrumbs-inner">
+                <div class="row m-0">
+                    <div class="col-sm-4">
+                        <div class="page-header float-left">
+                            <div class="page-title">
+                                <h1>Workout Shedule</h1>
+                            </div>
+                        </div>
+                    </div>
+                  
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="animated fadeIn">
+
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong class="card-title"></strong>
+                            </div>
+                            <div class="card-body">
+                                <!-- Credit Card -->
+                                <div id="pay-invoice">
+                                    <div class="card-body">
+                                        <div class="card-title">
+                                            <h3 class="text-center">Workout Shedule</h3>
+                                        </div>
+                                        <hr>
+                                        <form action="addshedule" method="post" enctype="mutlipart/form-data">
+                                           {% csrf_token %}
+										   <h3 style='color:red;'>{{status}}</h3>
+										   <div class="form-group">
+                                                <label for="cc-payment" class="control-label mb-1">category</label>
+                                                <select id="cc-payment" name="category" class="form-control" required >
+												
+												<option disabled>select</option>
+												{% for i in result %}
+												<option value='{{i.category}}'>{{i.category}}</option>
+												{% endfor %}
+												</select>
+                                            </div>
+										   
+                                            <div class="form-group">
+                                                <label for="cc-payment" class="control-label mb-1">Member Name</label>
+                                                <select id="cc-payment" name="mid" class="form-control"  >
+												
+												<option disabled>select</option>
+												<option value='null'>none of below</option>
+												{% for i in result %}
+												<option value='{{i.id}}'>{{i.name}}</option>
+												{% endfor %}
+												</select>
+                                            </div>
+                                            
+                                          
+                                             <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Time</label>
+                                                <input id="cc-number" name="time" type="text"  required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+                                             <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Day1</label>
+                                                <input id="cc-number" name="day1" type="text"  required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+											<div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Descrption</label>
+                                                <input id="cc-number" name="descrption1" type="text"  required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+											   <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Day2</label>
+                                                <input id="cc-number" name="day2" type="text"  required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+											<div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Descrption</label>
+                                                <input id="cc-number" name="descrption2" type="text"  required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+                                               <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Day3</label>
+                                                <input id="cc-number" name="day3" type="text"  required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+											<div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Descrption</label>
+                                                <input id="cc-number" name="descrption3" type="text"  required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+                                               <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Day4</label>
+                                                <input id="cc-number" name="day4" type="text"  required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+											<div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Descrption</label>
+                                                <input id="cc-number" name="descrption4" type="text"  required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+                                               <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Day5</label>
+                                                <input id="cc-number" name="day5" type="text"  required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+											<div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Descrption</label>
+                                                <input id="cc-number" name="descrption5" type="text"  required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+                                               <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Day6</label>
+                                                <input id="cc-number" name="day6" type="text"  required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+											<div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Descrption</label>
+                                                <input id="cc-number" name="descrption6" type="text"  required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+                                            
+										
+                                            
+                                            <div>
+                                                <button id="payment-button" type="submit" class="btn btn-lg btn-info btn-block">
+                                                    
+                                                    <span id="payment-button-amount">SUBMIT </span>
+                                                   
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div> <!-- .card -->
+
+                    </div><!--/.col-->
+
+                   
+
+                 
+
+            </div>
+
+
+        </div><!-- .animated -->
+    </div><!-- .content -->
+    <div class="content">
+        <div class="animated fadeIn">
+
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <strong class="card-title"></strong>
+                        </div>
+                        <div class="card-body">
+                            <!-- Credit Card -->
+                            <div id="pay-invoice">
+                                <div class="card-body">
+                                    <div class="card-title">
+                                        <h3 class="text-center">Workout Shedule for weight gain</h3>
+                                    </div>
+                                    <hr>
+                                  <table class="table">
+                                  
+                                  <tr>
+                                  
+                                  <th>time</th>
+                                  <th>day</th>
+								  <th>descrption</th>
+                                  
+                                  </tr>
+                                  {% for i in res1 %}
+                                  <tr>
+                                  
+                                  <th>{{i.time}}</th>
+                                  <th>{{i.day}}</th>
+                                  <th>{{i.descrption}}
+                                  
+                                  
+                                  </tr>
+                                  {% endfor %}
+                                  </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div> <!-- .card -->
+
+                </div><!--/.col-->
+              </div>
+               
+
+          
+    </div><!-- .animated -->
+</div>
+<div class="content">
+        <div class="animated fadeIn">
+
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <strong class="card-title"></strong>
+                        </div>
+                        <div class="card-body">
+                            <!-- Credit Card -->
+                            <div id="pay-invoice">
+                                <div class="card-body">
+                                    <div class="card-title">
+                                        <h3 class="text-center">Workout Shedule for weight loss</h3>
+                                    </div>
+                                    <hr>
+                                  <table class="table">
+                                  
+                                  <tr>
+                                  <th>time</th>
+                                  <th>day</th>
+								  <th>descrption</th>
+                                  
+                                  </tr>
+                                  {% for i in res2 %}
+                                  <tr>
+                                  
+                                  <th>{{i.time}}</th>
+                                  <th>{{i.day}}</th>
+                                  <th>{{i.descrption}}
+                                  
+                                  
+                                  </tr>
+                                  {% endfor %}
+                                  </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div> <!-- .card -->
+
+                </div><!--/.col-->
+              </div>
+               
+
+          
+    </div><!-- .animated -->
+</div>
+<div class="content">
+        <div class="animated fadeIn">
+
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <strong class="card-title"></strong>
+                        </div>
+                        <div class="card-body">
+                            <!-- Credit Card -->
+                            <div id="pay-invoice">
+                                <div class="card-body">
+                                    <div class="card-title">
+                                        <h3 class="text-center">Workout Shedule for body buldng</h3>
+                                    </div>
+                                    <hr>
+                                  <table class="table">
+                                  
+                                  <tr>
+                                  <th>time</th>
+                                  <th>day</th>
+								  <th>descrption</th>
+                                  
+                                  </tr>
+                                  {% for i in res3 %}
+                                  <tr>
+                                  
+                                  <th>{{i.time}}</th>
+                                  <th>{{i.day}}</th>
+                                  <th>{{i.descrption}}
+                                  
+                                  
+                                  </tr>
+                                  {% endfor %}
+                                  </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div> <!-- .card -->
+
+                </div><!--/.col-->
+              </div>
+               
+
+          
+    </div><!-- .animated -->
+</div>
+    <div class="clearfix"></div>
+  
+{% include 'trainer/footer.html' %}
+{% endblock %}

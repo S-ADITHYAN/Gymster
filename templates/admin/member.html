@@ -1,0 +1,201 @@
+{% load static %}
+{% block content %}
+{% include 'admin/header.html' %}
+
+        <div class="breadcrumbs">
+            <div class="breadcrumbs-inner">
+                <div class="row m-0">
+                    <div class="col-sm-4">
+                        <div class="page-header float-left">
+                            <div class="page-title">
+                                <h1>Manage Member</h1>
+                            </div>
+                        </div>
+                    </div>
+                  
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="animated fadeIn">
+
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong class="card-title"></strong>
+                            </div>
+                            <div class="card-body">
+                                <!-- Credit Card -->
+                                <div id="pay-invoice">
+                                    <div class="card-body">
+                                        <div class="card-title">
+                                            <h3 class="text-center">Members</h3>
+                                        </div>
+                                        <hr>
+                                      <table class="table">
+									  
+									  <tr>
+									  <th>Name</th>
+									  <th>Email</th>
+									  <th>Address</th>
+									  <th>Phone</th>
+									  <th>Dob</th>
+									  <th>Age</th>
+									  <th>Approve</th>
+									  <th>Reject</th>
+									  
+									  
+									  </tr>
+									  {% for i in result %}
+									  <tr>
+									  <th>{{i.name}}</th>
+									  <th>{{i.email}}</th>
+									  <th>{{i.address}}</th>
+									  <th>{{i.phone}}</th>
+									  <th>{{i.dob}}</th>
+									  <th>{{i.age}}</th>
+									  <th><a href="{% url 'approvemember' id=i.id %}" class='btn btn-success'>Approve</a></th>
+									  <th><a href="{% url 'rejectmember' id=i.id %}" class='btn btn-success'>Reject</a></th>
+									  
+									  
+									  </tr>
+									  {% endfor %}
+									  </table>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div> <!-- .card -->
+
+                    </div><!--/.col-->
+
+                   
+
+                 
+
+            </div>
+
+
+        </div><!-- .animated -->
+    </div><!-- .content -->
+	<div class="content">
+            <div class="animated fadeIn">
+
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong class="card-title"></strong>
+                            </div>
+                            <div class="card-body">
+                                <!-- Credit Card -->
+                                <div id="pay-invoice">
+                                    <div class="card-body">
+                                        <div class="card-title">
+                                            <h3 class="text-center">Members</h3>
+                                        </div>
+                                        <hr>
+                                      <table class="table" name="viewmember">
+									  
+									  <tr>
+									  <th>Name</th>
+
+									  <th>age</th>
+									  <th>dob</th>
+									  <th>email</th>
+				
+									  <th>phno</th>
+									  
+									  
+									  </tr>
+									  {% for i in result1 %}
+									  <tr>
+									  <!--<th><img src='../../media/{{i.image}}'style='weight:100px; height:100px;'></th>-->
+									  <th>{{i.name}}</th>
+									  <th>{{i.age}}</th>
+									  <th>{{i.dob}}</th>
+									  <th>{{i.email}}</th>
+									  <th>{{i.phone}}</th>
+									  <!--<th><a href="{% url 'delproduct' id=i.id %}" class='btn btn-danger'>Delete</a></th>-->
+									  
+									  
+									  </tr>
+									  {% endfor %}
+									  </table>
+                                    </div>
+                                </div>
+								</div>
+                        </div> <!-- .card -->
+
+                    </div><!--/.col-->
+
+                   
+				   
+				   <div class="content">
+            <div class="animated fadeIn">
+
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong class="card-title"></strong>
+                            </div>
+                            <div class="card-body">
+                                <!-- Credit Card -->
+                                <div id="pay-invoice">
+                                    <div class="card-body">
+                                        <div class="card-title">
+                                            <h3 class="text-center">Approved Members</h3>
+                                        </div>
+                                        <hr>
+                                      <table class="table" name="viewmember">
+									  
+									  <tr>
+									  <th>Name</th>
+
+									  <th>age</th>
+									  <th>dob</th>
+									  <th>email</th>
+				
+									  <th>phno</th>
+									  
+									  
+									  </tr>
+									  {% for i in result %}
+									  <tr>
+									  <!--<th><img src='../../media/{{i.image}}'style='weight:100px; height:100px;'></th>-->
+									  <th>{{i.name}}</th>
+									  <th>{{i.age}}</th>
+									  <th>{{i.dob}}</th>
+									  <th>{{i.email}}</th>
+									  <th>{{i.phone}}</th>
+									  
+									  
+									  </tr>
+									  {% endfor %}
+									  </table>
+                                    </div>
+                                </div>
+								</div>
+                        </div> <!-- .card -->
+
+                    </div><!--/.col-->
+
+                   
+
+                 
+
+            </div>
+
+
+        </div><!-- .animated -->
+    </div>
+    <div class="clearfix"></div>
+  
+{% include 'admin/footer.html' %}
+{% endblock %}

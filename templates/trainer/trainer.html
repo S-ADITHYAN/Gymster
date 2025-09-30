@@ -1,0 +1,114 @@
+{% load static %}
+{% block content %}
+{% include 'admin/header.html' %}
+
+        <div class="breadcrumbs">
+            <div class="breadcrumbs-inner">
+                <div class="row m-0">
+                    <div class="col-sm-4">
+                        <div class="page-header float-left">
+                            <div class="page-title">
+                                <h1>Manage Trainer</h1>
+                            </div>
+                        </div>
+                    </div>
+                  
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="animated fadeIn">
+
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong class="card-title"></strong>
+                            </div>
+                            <div class="card-body">
+                                <!-- Credit Card -->
+                                <div id="pay-invoice">
+                                    <div class="card-body">
+                                        <div class="card-title">
+                                            <h3 class="text-center">Trainer</h3>
+                                        </div>
+                                        <hr>
+                                        <form action="addtrainer" method="post" >
+                                           {% csrf_token %}
+										   <h3 style='color:red;'>{{status}}</h3>
+                                            <div class="form-group">
+                                                <label for="cc-payment" class="control-label mb-1">Name</label>
+                                                <input id="cc-payment" name="name" type="text" class="form-control" required >
+                                            </div>
+                                            <div class="form-group has-success">
+                                                <label for="cc-name" class="control-label mb-1">Email</label>
+                                                <input id="cc-name" name="email" type="email" required class="form-control cc-name valid" data-val="true" >
+                                                <span class="help-block field-validation-valid" data-valmsg-for="cc-name" data-valmsg-replace="true"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Address</label>
+                                                <input id="cc-number" name="address" type="text" required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+                                             <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Phone</label>
+                                                <input id="cc-number" name="phone" type="number"  required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+                                             <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">DOB</label>
+                                                <input id="cc-number" name="dob" type="date"  required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Password</label>
+                                                <input id="cc-number" name="password" type="text" required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+											 <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Age</label>
+                                                <input id="cc-number" name="age" type="text" required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+											 <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Experience</label>
+                                                <input id="cc-number" name="experience" type="text" required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+											 <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Salary</label>
+                                                <input id="cc-number" name="salary" type="text" required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+                                            <div>
+                                                <button id="payment-button" type="submit" class="btn btn-lg btn-info btn-block">
+                                                    
+                                                    <span id="payment-button-amount">SUBMIT </span>
+                                                   
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div> <!-- .card -->
+
+                    </div><!--/.col-->
+
+                   
+
+                 
+
+            </div>
+
+
+        </div><!-- .animated -->
+    </div><!-- .content -->
+
+    <div class="clearfix"></div>
+  
+{% include 'admin/footer.html' %}
+{% endblock %}

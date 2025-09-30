@@ -1,0 +1,72 @@
+
+
+
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+
+
+
+    <!-- ***** Testimonials Starts ***** -->
+	{% if result1.validdate < res %}
+	<section class="section" id="trainers">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3">
+                    <div class="section-heading">
+                        <h2>Pay gymfee!!!! <em></em></h2>
+                    </div>
+                </div>
+            </div>			<center>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="trainer-item">
+                        <div class="image-thumb">
+                        </div>
+		<div class="alert alert-danger" role="alert">
+         !!please pay ur gymfee-> <a href="{% url 'payplan' id=1 %}" class="alert-link">Click here for paynow</a>.pay gym fee for accessing gym functions.
+         </div>
+		 </div>
+                </div>
+                
+            </div>               </center>
+
+        </div>
+	</section>	 
+	{% else %}
+    <section class="section" id="trainers">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3">
+                    <div class="section-heading">
+                        <h2>View<em>Attendence</em></h2>
+                        <img src="{% static 'assets/images/line-dec.png' %}" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+			<table class="table">
+			
+			<tr>
+			<th>Member Name</th>
+			<th>Date</th>
+			<th>Status</th>
+			</tr>
+			{% for i in result %}
+                <tr>
+			<th>{{i.st_id}}</th>
+			<th>{{i.date}}</th>
+			<th>{{i.status}}</th>
+			</tr>
+                {% endfor %}
+           
+            </div>
+        </div>
+    </section>
+	{% endif %}
+    <!-- ***** Testimonials Ends ***** -->
+    
+    <!-- ***** Contact Us Area Ends ***** -->
+
+{% endblock %}

@@ -1,0 +1,78 @@
+
+
+
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+
+    <!-- ***** Header Area End ***** -->
+
+
+    <!-- ***** Testimonials Starts ***** -->
+	
+	{% if result.validdate < res %}
+	<section class="section" id="trainers">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3">
+                    <div class="section-heading">
+                        <h2>Pay gymfee!!!! <em></em></h2>
+                    </div>
+                </div>
+            </div>			<center>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="trainer-item">
+                        <div class="image-thumb">
+                        </div>
+		<div class="alert alert-danger" role="alert">
+         !!please pay ur gymfee-> <a href="{% url 'payplan' id=1 %}" class="alert-link">Click here for paynow</a>.pay gym fee for accessing gym functions.
+         </div>
+		 </div>
+                </div>
+                
+            </div>               </center>
+
+        </div>
+	</section>	 
+	{% else %}
+
+    <section class="section" id="trainers">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3">
+                    <div class="section-heading">
+                        <h2>Profile <em></em></h2>
+                    </div>
+                </div>
+            </div>			<center>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="trainer-item">
+                        <div class="image-thumb">
+                        </div>
+                        <div class="down-content">
+                            <span>{{result.name}}</span>
+                            <h4>{{result.email}}</h4>
+                            <p><b>Address:</b>{{result.address}}</p>
+                            <p><b>Phone:</b>{{result.phone}}</p>
+                            <p><b>DOB:</b>{{result.dob}}</p>
+                            <p><a class="btn btn-danger" href="{% url 'editprofile' id=result.id %}">Edit</a></p>
+                            
+                        </div>
+                    </div>
+                </div>
+                
+            </div>               </center>
+
+        </div>
+    </section>
+	{% endif %}
+    <!-- ***** Testimonials Ends ***** -->
+    
+
+
+
+{% endblock %}

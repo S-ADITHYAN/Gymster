@@ -1,0 +1,51 @@
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+
+    <!-- ***** Header Area End ***** -->
+
+
+    <!-- ***** Testimonials Starts ***** -->
+    <section class="section" id="trainers">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3">
+                    <div class="section-heading">
+                        <h2>GymFees <em></em></h2>
+                    </div>
+                </div>
+            </div>			<center>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="trainer-item">
+                        <div class="image-thumb">
+                        </div>
+						
+                        <div class="down-content">
+						 {% for i in result1 %}
+                            <span>{{result.name}}</span>
+                            <h4>{{result.email}}</h4>
+                            <p><b>Address:</b>{{result.address}}</p>
+                            <p><b>Phone:</b>{{result.phone}}</p>
+                            <p><b>DOB:</b>{{result.dob}}</p>
+							<p><b>Gymfees:</b>{{i.price}}</p>
+							<p><b>Last payment Date:</b>{{result.lastgpay}}</p>
+							<p><b>Membership valid upto:</b>{{result.validdate}}</p>
+                           <p><a class="btn btn-danger" href="{% url 'payplan' id=1 %}">Pay:{{i.price}}</a></p>
+                            {% endfor %}
+                        </div>
+						
+                    </div>
+                </div>
+                
+            </div>               </center>
+
+        </div>
+    </section>
+    <!-- ***** Testimonials Ends ***** -->
+    
+
+
+
+{% endblock %}

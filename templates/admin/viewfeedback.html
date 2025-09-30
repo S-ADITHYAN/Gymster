@@ -1,0 +1,78 @@
+{% load static %}
+{% block content %}
+{% include 'admin/header.html' %}
+
+        <div class="breadcrumbs">
+            <div class="breadcrumbs-inner">
+                <div class="row m-0">
+                    <div class="col-sm-4">
+                        <div class="page-header float-left">
+                            <div class="page-title">
+                                <h1>View Feedback</h1>
+                            </div>
+                        </div>
+                    </div>
+                  
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="animated fadeIn">
+
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong class="card-title"></strong>
+                            </div>
+                            <div class="card-body">
+                                <!-- Credit Card -->
+                                <div id="pay-invoice">
+                                    <div class="card-body">
+                                        <div class="card-title">
+                                            <h3 class="text-center">Feedback</h3>
+                                        </div>
+                                        <hr>
+                                      <table class="table">
+									  
+									  <tr>
+									  <th>Member Name</th>
+									  <th>Feedback</th>
+									  <th>email</th>
+									 
+									  
+									  
+									  </tr>
+									  {% for i in res %}
+									  <tr>
+									  <td>{{i.mid}}</td>
+									  <td>{{i.feedback}}</td>
+									  <td>{{i.email}}</td>
+									  
+									  </tr>
+									  {% endfor %}
+									  </table>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div> <!-- .card -->
+
+                    </div><!--/.col-->
+
+                   
+
+                 
+
+            </div>
+
+
+        </div><!-- .animated -->
+    </div><!-- .content -->
+
+    <div class="clearfix"></div>
+  
+{% include 'admin/footer.html' %}
+{% endblock %}

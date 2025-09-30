@@ -1,0 +1,60 @@
+
+
+
+{% load static %}
+{% block content %}
+{% include 'header1.html' %}
+
+  
+    
+    <section class="section" id="schedule">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3">
+                    <div class="section-heading dark-bg">
+                        <h2> Chart<em>s</em></h2>
+                        <img src="{% static 'assets/images/line-dec.png' %}" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="filters">
+                        <ul class="schedule-filter">
+						{% for i in res %}
+                            <li class="active" data-tsfilter="monday"><a href="{% url 'addday' id=i.day %}">{{i.day}}</a></li>
+                           
+							{% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-10 offset-lg-1">
+                    <div class="schedule-table filtering">
+                        <table>
+						                            <tbody>
+
+						<tr>
+						<td><b>Class</b></td>
+						<td><b>Time</b></td>
+						<td><b>Trainer Name</b></td>
+						
+						</tr>
+							{% for i in res %}
+                                <tr>
+                                    <td class="day-time">{{i.trainclass}}</td>
+                                    <td class="monday ts-item show" data-tsmeta="monday">{{i.time}}</td>
+                                    <td>{{i.tid}}</td>
+                                </tr>
+                               {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+
+{% endblock %}

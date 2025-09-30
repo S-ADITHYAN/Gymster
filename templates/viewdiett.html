@@ -1,0 +1,46 @@
+
+
+
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+
+
+
+    <!-- ***** Testimonials Starts ***** -->
+    <section class="section" id="trainers">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3">
+                    <div class="section-heading">
+                        <h2>Diet<em>Shedule</em></h2>
+                        <img src="{% static 'assets/images/line-dec.png' %}" alt="">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+			<table class="table">
+			
+			<tr>
+			<th>Member Name</th>
+			<th>Trainer Name</th>
+			<th>Time</th>
+			<th>Date</th>
+			</tr>
+			{% for i in res %}
+                <tr>
+			<th>{{i.mid}}</th>
+			<th>{{i.tid}}</th>
+			<th>{{i.time}}</th>
+			<th>{{i.date}}</th>
+			</tr>
+                {% endfor %}
+           
+            </div>
+        </div>
+    </section>
+    <!-- ***** Testimonials Ends ***** -->
+    
+    <!-- ***** Contact Us Area Ends ***** -->
+
+{% endblock %}

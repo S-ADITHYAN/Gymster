@@ -1,0 +1,125 @@
+{% load static %}
+{% block content %}
+{% include 'admin/header.html' %}
+    <script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+
+        <div class="breadcrumbs">
+            <div class="breadcrumbs-inner">
+                <div class="row m-0">
+                    <div class="col-sm-4">
+                        <div class="page-header float-left">
+                            <div class="page-title">
+                                <h1>View Payment</h1>
+								<form method="POST" action='search'>
+								{% csrf_token %}
+											From Date:<input class="form-control" type="date" name="fromdate"><br>
+											To Date:<input class="form-control" type="date" name="todate"><br>
+											<input class="btn btn-primary" type="submit" value='Search' name="submit">												    					<button type="button" id="export_button" class="btn btn-success btn-sm">Export</button>
+
+											</form>
+											
+											<br><br>
+											<br><br>
+
+                            </div>
+                        </div>
+                    </div>
+                  
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="animated fadeIn">
+
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong class="card-title"></strong>
+                            </div>
+                            <div class="card-body">
+                                <!-- Credit Card -->
+                                <div id="pay-invoice">
+                                    <div class="card-body">
+                                        <div class="card-title">
+                                            <h3 class="text-center">Payment</h3>
+											
+                                        </div>
+										
+                                        <hr>
+                                      <table id="employee_data"  class="table">
+									  
+									  <tr>
+									  <th>Member Name</th>
+									  <th>Product Name</th>
+									  <th>Amount</th>
+									  <th>Quantity</th>
+									  <th>Date</th>
+									  <th>Card Name</th>
+									  <th>Card Number</th>
+									  <th>Card Year</th>
+									  <th>Cvv</th>
+									 
+									  
+									  
+									  </tr>
+									  {% for i in res %}
+									  <tr>
+									  <th>{{i.uid}}</th>
+									  <th>{{i.pid}}</th>
+									  <th>{{i.amount}}</th>
+									  <th>{{i.quantity}}</th>
+									  <th>{{i.date}}</th>
+									  <th>{{i.cardname}}</th>
+									  <th>{{i.cardnumber}}</th>
+									  <th>{{i.cardyear}}</th>
+									  <th>{{i.cvv}}</th>
+									 
+									 
+									 
+									  
+									  </tr>
+									  {% endfor %}
+									  </table>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div> <!-- .card -->
+
+                    </div><!--/.col-->
+
+                   
+
+                 
+
+            </div>
+
+
+        </div><!-- .animated -->
+    </div><!-- .content -->
+<script>
+function html_table_to_excel(type)
+    {
+        var data = document.getElementById('employee_data');
+
+        var file = XLSX.utils.table_to_book(data, {sheet: "sheet1"});
+
+        XLSX.write(file, { bookType: type, bookSST: true, type: 'base64' });
+
+        XLSX.writeFile(file, 'file.' + type);
+    }
+
+    const export_button = document.getElementById('export_button');
+
+    export_button.addEventListener('click', () =>  {
+        html_table_to_excel('xlsx');
+    });
+
+</script>
+    <div class="clearfix"></div>
+  
+{% include 'admin/footer.html' %}
+{% endblock %}

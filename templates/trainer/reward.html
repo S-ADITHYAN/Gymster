@@ -1,0 +1,149 @@
+{% load static %}
+{% block content %}
+{% include 'trainer/header.html' %}
+
+        <div class="breadcrumbs">
+            <div class="breadcrumbs-inner">
+                <div class="row m-0">
+                    <div class="col-sm-4">
+                        <div class="page-header float-left">
+                            <div class="page-title">
+                                <h1>Manage Reward</h1>
+                            </div>
+                        </div>
+                    </div>
+                  
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="animated fadeIn">
+
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong class="card-title"></strong>
+                            </div>
+                            <div class="card-body">
+                                <!-- Credit Card -->
+                                <div id="pay-invoice">
+                                    <div class="card-body">
+                                        <div class="card-title">
+                                            <h3 class="text-center">Reward</h3>
+                                        </div>
+                                        <hr>
+                                        <form action="addreward" method="POST" enctype='multipart/form-data'>
+                                           {% csrf_token %}
+										   <h3 style='color:red;'>{{status}}</h3>
+                                            <div class="form-group">
+                                                <label for="cc-payment" class="control-label mb-1">Member</label>
+                                                <select id="cc-payment" name="mid" type="text" class="form-control" required >
+												<option hidden>Select</option>
+												{% for i in res %}
+												<option value='{{i.id}}'>{{i.name}}</option>
+												{% endfor %}
+												</select>
+                                            </div>
+                                            
+                                          <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Performance Rate</label>
+                                                <input name="rate" type="text"  required class="form-control cc-number identified visa" value=""  >
+                                            </div>
+                                             <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Description</label>
+                                                <input id="cc-number" name="desc" type="text"  required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+                                              <div class="form-group">
+                                                <label for="cc-number" class="control-label mb-1">Date</label>
+                                                <input id="cc-number" name="date" type="date"  required class="form-control cc-number identified visa" value="" data-val="true" >
+                                                <span class="help-block" data-valmsg-for="cc-number" data-valmsg-replace="true"></span>
+                                            </div>
+                                            
+                                            <div>
+                                                <button id="payment-button" type="submit" class="btn btn-lg btn-info btn-block">
+                                                    
+                                                    <span id="payment-button-amount">SUBMIT </span>
+                                                   
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div> <!-- .card -->
+
+                    </div><!--/.col-->
+
+                   
+
+                 
+
+            </div>
+
+
+        </div><!-- .animated -->
+    </div><!-- .content -->
+    <div class="content">
+        <div class="animated fadeIn">
+
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <strong class="card-title"></strong>
+                        </div>
+                        <div class="card-body">
+                            <!-- Credit Card -->
+                            <div id="pay-invoice">
+                                <div class="card-body">
+                                    <div class="card-title">
+                                        <h3 class="text-center">Rewards</h3>
+                                    </div>
+                                    <hr>
+                                  <table class="table">
+                                  
+                                  <tr>
+                                  <th>Member</th>
+
+                                  <th>date</th>
+                                  <th>rate</th>
+                                  <th>description</th>
+                                  <th>trainer</th>
+                                  
+                                  
+                                  </tr>
+                                  {% for i in res1 %}
+                                  <tr>
+                                  <th>{{i.mid}}</th>
+                                  <th>{{i.date}}</th>
+                                  <th>{{i.rate}}</th>
+                                  <th>{{i.desc}}</th>
+                                  <th>{{i.tid}}</th>
+                                  
+                                  
+                                  </tr>
+                                  {% endfor %}
+                                  </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div> <!-- .card -->
+
+                </div><!--/.col-->
+              </div>
+               
+
+          
+    </div><!-- .animated -->
+</div>
+    <div class="clearfix"></div>
+  
+{% include 'admin/footer.html' %}
+{% endblock %}

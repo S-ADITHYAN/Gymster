@@ -1,0 +1,232 @@
+{% load static %}
+{% block content %}
+{% include 'admin/header.html' %}
+
+        <div class="breadcrumbs">
+            <div class="breadcrumbs-inner">
+                <div class="row m-0">
+                    <div class="col-sm-4">
+                        <div class="page-header float-left">
+                            <div class="page-title">
+                                <h1>View Payment</h1>
+                            </div>
+                        </div>
+                    </div>
+                  
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="animated fadeIn">
+
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong class="card-title"></strong>
+                            </div>
+                            <div class="card-body">
+                                <!-- Credit Card -->
+                                <div id="pay-invoice">
+                                    <div class="card-body">
+                                        <div class="card-title">
+                                            <h3 class="text-center">Payment</h3>
+                                        </div>
+                                        <hr>
+                                      <table class="table">
+									  
+									  <tr>
+									  <th>Member Name</th>
+									  <th>Product Name</th>
+									  <th>Amount</th>
+									  <th>Quantity</th>
+									  <th>Date</th>
+									  <th>Card Name</th>
+									  <th>Card Number</th>
+									  <th>Card Year</th>
+									  <th>Cvv</th>
+									  <th>Payment type</th>
+									  
+									  
+									  </tr>
+									  {% for i in res %}
+									  <tr>
+									  <th>{{i.uid}}</th>
+									  <th>{{i.pid}}</th>
+									  <th>{{i.amount}}</th>
+									  <th>{{i.quantity}}</th>
+									  <th>{{i.date}}</th>
+									  <th>{{i.cardname}}</th>
+									  <th>{{i.cardnumber}}</th>
+									  <th>{{i.cardyear}}</th>
+									  <th>{{i.cvv}}</th>
+									  <th>{{i.ptype}}</th>
+									 
+									 
+									  
+									  </tr>
+									  {% endfor %}
+									  </table>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div> <!-- .card -->
+
+                    </div><!--/.col-->
+
+                   
+
+                 
+
+            </div>
+
+
+        </div><!-- .animated -->
+    </div><!-- .content -->
+	<div class="content">
+            <div class="animated fadeIn">
+
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong class="card-title"></strong>
+                            </div>
+                            <div class="card-body">
+                                <!-- Credit Card -->
+                                <div id="pay-invoice">
+                                    <div class="card-body">
+                                        <div class="card-title">
+                                            <h3 class="text-center">Gym fee Payments </h3>
+                                        </div>
+                                        <hr>
+                                      <table class="table">
+									  
+									  <tr>
+									  <th>Member Name</th>
+									  <th>Product Name</th>
+									  <th>Amount</th>
+									  <th>Quantity</th>
+									  <th>Date</th>
+									  <th>Card Name</th>
+									  <th>Card Number</th>
+									  <th>Card Year</th>
+									  <th>Cvv</th>
+									 
+									  
+									  
+									  </tr>
+									  {% for i in res1 %}
+									  <tr>
+									  <th>{{i.uid}}</th>
+									  <th>{{i.pid}}</th>
+									  <th>{{i.amount}}</th>
+									  <th>{{i.quantity}}</th>
+									  <th>{{i.date}}</th>
+									  <th>{{i.cardname}}</th>
+									  <th>{{i.cardnumber}}</th>
+									  <th>{{i.cardyear}}</th>
+									  <th>{{i.cvv}}</th>
+									 
+									 
+									 
+									  
+									  </tr>
+									  {% endfor %}
+									  </table>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div> <!-- .card -->
+
+                    </div><!--/.col-->
+
+                   
+
+                 
+
+            </div>
+
+
+        </div><!-- .animated -->
+    </div><!-- .content -->
+    <div class="content">
+            <div class="animated fadeIn">
+
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong class="card-title"></strong>
+                            </div>
+                            <div class="card-body">
+                                <!-- Credit Card -->
+                                <div id="pay-invoice">
+                                    <div class="card-body">
+                                        <div class="card-title">
+                                            <h3 class="text-center">Product Payments</h3>
+                                        </div>
+                                        <hr>
+                                      <table class="table">
+									  
+									  <tr>
+									  <th>Member Name</th>
+									  <th>Product Name</th>
+									  <th>Amount</th>
+									  <th>Quantity</th>
+									  <th>Date</th>
+									  <th>Card Name</th>
+									  <th>Card Number</th>
+									  <th>Card Year</th>
+									  <th>Cvv</th>
+									 
+									  
+									  
+									  </tr>
+									  {% for i in res2 %}
+									  <tr>
+									  <th>{{i.uid}}</th>
+									  <th>{{i.pid}}</th>
+									  <th>{{i.amount}}</th>
+									  <th>{{i.quantity}}</th>
+									  <th>{{i.date}}</th>
+									  <th>{{i.cardname}}</th>
+									  <th>{{i.cardnumber}}</th>
+									  <th>{{i.cardyear}}</th>
+									  <th>{{i.cvv}}</th>
+									 
+									 
+									 
+									  
+									  </tr>
+									  {% endfor %}
+									  </table>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div> <!-- .card -->
+
+                    </div><!--/.col-->
+
+                   
+
+                 
+
+            </div>
+
+
+        </div><!-- .animated -->
+    </div><!-- .content -->
+
+
+    <div class="clearfix"></div>
+  
+{% include 'admin/footer.html' %}
+{% endblock %}

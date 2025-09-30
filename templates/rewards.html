@@ -1,0 +1,101 @@
+{% load static %}
+{% block content %}
+{% include 'header.html' %}
+<section class="section" id="trainers">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3">
+                    <div class="section-heading">
+                        <h2>Re<em>wards</em></h2>
+                        <img src="{% static 'assets/images/line-dec.png' %}" alt="">
+                    </div>
+                </div>
+            </div>
+		</div>
+		</section>
+			{% if res1 == "" %}
+				<section class="section" id="trainers">
+				<div class="container">
+					<div class="row">
+                <div class="col-lg-6 offset-lg-3">
+                    <div class="section-heading">
+                        <h2>Oooppss!!!! <em></em></h2>
+                    </div>
+                </div>
+					</div>			<center>
+
+					<div class="row">
+						<div class="col-lg-12">
+                    <div class="trainer-item">
+                        <div class="image-thumb">
+                        </div>
+					<div class="alert alert-danger" role="alert">
+					!!u didn't get any rewards.<a href="" class="alert-link"></a>perform well and maintain attendence for getting rewards.
+					</div>
+					</div>
+                </div>
+                
+						</div>               </center>
+
+				</div>
+				</section>	 
+			{% else %}
+				<div class="content">
+						<div class="animated fadeIn">
+
+
+						<div class="row">
+							<div class="col-lg-12">
+							<div class="card">
+                        <div class="card-header">
+                            <strong class="card-title"></strong>
+                        </div>
+                        <div class="card-body">
+                            <!-- Credit Card -->
+                            <div id="pay-invoice">
+                                <div class="card-body">
+                                    <div class="card-title">
+                                        <h3 class="text-center">Rewards</h3>
+                                    </div>
+                                    <hr>
+                                  <table class="table">
+                                  
+                                  <tr>
+                                  <th>Member</th>
+
+                                  <th>date</th>
+                                  <th>rate</th>
+                                  <th>description</th>
+                                  <th>trainer</th>
+                                  
+                                  
+                                  </tr>
+                                  {% for i in res1 %}
+                                  <tr>
+                                  <th>{{i.mid}}</th>
+                                  <th>{{i.date}}</th>
+                                  <th>{{i.rate}}</th>
+                                  <th>{{i.desc}}</th>
+                                  <th>{{i.tid}}</th>
+                                  
+                                  
+                                  </tr>
+                                  {% endfor %}
+                                  </table>
+									</div>
+									</div>
+
+									</div>
+										</div> <!-- .card -->
+
+										</div><!--/.col-->
+									</div>
+               
+
+          
+								</div><!-- .animated -->
+				</div>
+			{% endif %}
+		
+ 
+{% endblock %}
